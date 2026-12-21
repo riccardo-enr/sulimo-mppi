@@ -118,3 +118,6 @@ models/
 .venv
 jetson-mirror/target/aragorn/*
 !jetson-mirror/target/aragorn/README.md
+
+# pixi environments (pixi.toml)
+.pixi/

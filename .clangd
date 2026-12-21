@@ -1,0 +1,19 @@
+# clangd reads the compile commands the colcon build exports: run `pixi run build` once.
+CompileFlags:
+  CompilationDatabase: ros2_ws/build
+---
+# The pybind11 bindings are built by native/build.sh, not colcon, so they borrow a neighbour's command, which has no
+# Python or pybind11 include. Relative paths start at that command's directory, ros2_ws/build/<package>.
+If:
+  PathMatch: native/.*
+CompileFlags:
+  Add:
+    - -I../../../native/third_party/pybind11/include
+    - -I/usr/include/python3.12
+    - -I/usr/include/python3.10
+---
+# tools/clangd: a stand-in for a header that clang 18 needs and CUDA 13 no longer has.
+If:
+  PathMatch: .*\.(cu|cuh)
+CompileFlags:
+  Add: [-xcuda, --cuda-path=/usr/local/cuda, --no-cuda-version-check, -std=c++17, -I../../../tools/clangd]

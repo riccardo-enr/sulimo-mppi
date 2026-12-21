@@ -262,5 +262,8 @@ fi
 git --no-pager diff --stat
 
 if [ "$CLEAN" = 1 ]; then make TARGET=SITL clean; fi
-make TARGET=SITL -j"$JOBS"
+# tools.mk refuses an ARM compiler in the PATH that is not its 10.3.1 (Ubuntu 24.04's is 13.2.1). The SITL is built with the
+# host's gcc (SITL.mk empties ARM_SDK_PREFIX), so whichever is there will do
+ARM_GCC=$(arm-none-eabi-gcc -dumpversion 2> /dev/null || echo 10.3.1)
+make TARGET=SITL -j"$JOBS" GCC_REQUIRED_VERSION="$ARM_GCC"
 ls -la obj/main/betaflight_SITL.elf

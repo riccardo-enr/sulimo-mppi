@@ -52,8 +52,8 @@ On Windows, a `sim` or `setup` scenario runs in WSL by itself: the same script, 
     | Key | Default | What |
     |---|---|---|
     | `results` | `~/aigp_results` | where results go; on WSL keep it on the Linux disk, since a sim logs to it while it flies |
-    | `wsl_distro` | WSL's default | Windows: the distribution with ROS 2 Humble and Gazebo |
-    | `ros_setup` | `/opt/ros/humble/setup.bash` | ROS 2's own setup script |
+    | `wsl_distro` | WSL's default | Windows: the distribution with ROS 2 and Gazebo |
+    | `ros_setup` | the installed distro: `/opt/ros/<distro>/setup.bash` | ROS 2's own setup script |
     | `ros_ws` | `~/aigp_ros2` | the workspace `ros2_ws/build.sh --base DIR` built |
     | `betaflight_lockstep` / `betaflight` | `~/betaflight-4.4.3-lockstep` / `~/betaflight-4.4.3` | the two SITL builds |
     | `sitl_configs` | `~/bf_sitl` | one folder per configuration `sitl_setup.py` made |

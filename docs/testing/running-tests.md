@@ -72,7 +72,7 @@ Build the ROS 2 workspace (CPU-only works in CI and on laptops without NVIDIA GP
 
 ```bash
 bash ros2_ws/build.sh --base ~/aigp_ros2 -DAIGP_CORE_CUDA=OFF -DAIGP_GPU_NODES=OFF --parallel-workers 4
-source /opt/ros/humble/setup.bash
+source /opt/ros/humble/setup.bash      # Ubuntu 24.04: /opt/ros/jazzy
 ```
 
 Run the C++ gtests (`test_quad_plant`, `test_guidance_se3`, etc.) and CMake CUDA-guard tests:

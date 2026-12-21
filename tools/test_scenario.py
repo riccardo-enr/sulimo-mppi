@@ -31,6 +31,18 @@ def test_every_scenario_file_loads(name):
     assert s["kind"] in sc.KINDS and s["repeat"] >= 1 and isinstance(s["expect"], dict)
 
 
+def test_ros_setup_is_the_installed_distro(tmp_path):
+    def install(d):
+        (tmp_path / d).mkdir()
+        (tmp_path / d / "setup.bash").touch()
+        return f"{tmp_path}/{d}/setup.bash"
+    install("rolling")
+    assert sc.localcfg.ros_setup(tmp_path) == f"{tmp_path}/humble/setup.bash"      # neither: the path to report missing
+    jazzy = install("jazzy")
+    assert sc.localcfg.ros_setup(tmp_path) == jazzy
+    assert install("humble") == sc.localcfg.ros_setup(tmp_path)
+
+
 def test_there_is_a_scenario_of_each_kind():
     kinds = {sc.load(f)["kind"] for f in FILES}
     assert kinds == set(sc.KINDS), kinds

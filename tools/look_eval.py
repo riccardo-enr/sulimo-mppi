@@ -51,6 +51,7 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 sys.path.insert(0, os.path.join(REPO, "onboard"))
 sys.path.insert(0, os.path.join(REPO, "ros2_ws", "src", "aigp_nodes", "launch"))
 
+import localcfg  # noqa: E402
 import preflight_day_one as pf  # noqa: E402
 
 ALL_MODES = ("ml_gsc", "v3_gsc", "v3", "ml", "v1pv2_gsc")      # ml and v1pv2_gsc since 2026-12-06 (Neel)
@@ -551,7 +552,7 @@ def main(argv=None):
     r.add_argument("--tiles", type=int, default=12)
     r.add_argument("--no-sheet", action="store_true")
     r.add_argument("--probe-green-sms", type=int, default=0, help="a LAPTOP imitating the Orin NX's 8 SMs only; 0 on the Orin")
-    r.add_argument("--ros-setup", default="/opt/ros/humble/setup.bash")
+    r.add_argument("--ros-setup", default=localcfg.ros_setup())
     r.add_argument("--ws-setup", default=None, help="the built workspace's install/setup.bash (default ros2_ws/install/setup.bash here)")
     s = sp.add_parser("sheet", help="the contact sheet of an evaluated look (OUT of `run`)")
     s.add_argument("out")

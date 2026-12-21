@@ -94,14 +94,14 @@ python3 tools/scenario.py scenarios/slam_demo.yaml
 
 ### Track B — Full-Stack Gazebo Harmonic + Betaflight 4.4.3 Lockstep SITL
 
-Run complete closed-loop autonomous races in simulation on **Ubuntu 22.04** (native or WSL2).
+Run complete closed-loop autonomous races in simulation on **Ubuntu 22.04** (ROS 2 Humble) or **24.04** (Jazzy), native or WSL2.
 
 #### Option B1: Zero-GPU / CPU-Only (`v3` classical detector)
 
 No NVIDIA GPU, CUDA toolkit, or TensorRT installation is needed:
 
 ```bash
-# 1. Install ROS 2 Humble, Gazebo Harmonic, and Mesa software EGL (once per machine)
+# 1. Install ROS 2 (Humble or Jazzy), Gazebo Harmonic, and Mesa software EGL (once per machine)
 sudo bash ros2_ws/install_deps.sh
 sudo apt-get install -y libgl1-mesa-dri libegl1-mesa
 

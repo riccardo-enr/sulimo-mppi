@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The laptop rehearsal of the LOOK, end to end (2026-11-23): a live look with no FC and GStreamer's test source, then look_eval in V3.
 
-    python3 -s tools/ros2/test_look_rehearsal.py [--ws-setup ros2_ws/install/setup.bash] [--ros-setup /opt/ros/humble/setup.bash]
+    python3 -s tools/ros2/test_look_rehearsal.py [--ws-setup ros2_ws/install/setup.bash] [--ros-setup /opt/ros/<distro>/setup.bash]
                                                 [--look-s 15] [--ros-domain 117] [--keep]
 
   1. `ros2 launch aigp_nodes look.launch.py fc:=none test_source:=true detector_mode:=v3 look_s:=15` with a run file of look_eval's
@@ -31,6 +31,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(REPO, "tools"))
+import localcfg  # noqa: E402
 
 # the GStreamer elements of the live look's recording path on a laptop: native/camera/gst_camera.cpp TEST_PIPELINE_H264 and
 # native/recording/video_recorder.cpp (appsrc ! h264parse ! matroskamux ! filesink)
@@ -77,7 +78,7 @@ def num(x):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ros-setup", default="/opt/ros/humble/setup.bash")
+    ap.add_argument("--ros-setup", default=localcfg.ros_setup())
     ap.add_argument("--ws-setup", default=os.path.join(REPO, "ros2_ws", "install", "setup.bash"))
     ap.add_argument("--look-s", type=float, default=15.0)
     ap.add_argument("--ros-domain", type=int, default=117, help="the look's and the replay's ROS domain: apart from other graphs here")

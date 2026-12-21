@@ -56,7 +56,7 @@ TEST_PATHS = [os.path.join(REPO, p) for p in ("flight_client", "onboard", os.pat
 MACHINE = {
     "results": "~/aigp_results",                       # where results go (on WSL keep it on the Linux disk)
     "wsl_distro": "",                                  # Windows: the WSL distribution for linux scenarios ('' = WSL's default)
-    "ros_setup": "/opt/ros/humble/setup.bash",         # ROS 2's own setup script
+    "ros_setup": localcfg.ros_setup(),                 # ROS 2's own setup script
     "ros_ws": "~/aigp_ros2",                           # the built workspace: ros2_ws/build.sh --base DIR
     "betaflight_lockstep": "~/betaflight-4.4.3-lockstep",   # build_sitl.sh --lockstep --dir DIR
     "betaflight": "~/betaflight-4.4.3",                # build_sitl.sh --dir DIR (the real-time SITL)
