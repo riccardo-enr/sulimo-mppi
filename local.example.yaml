@@ -26,7 +26,7 @@ flightlogs_windows: C:/Users/me/Documents/flightlogs
 # results: ~/aigp_results
 # results_windows: C:/Users/me/aigp_results
 # wsl_distro: Ubuntu-22.04                       # Windows: the WSL distribution with ROS (default: WSL's default one)
-# ros_setup: /opt/ros/humble/setup.bash
+# ros_setup: /opt/ros/humble/setup.bash        # default: the installed one, Humble, else Jazzy
 # ros_ws: ~/aigp_ros2                            # ros2_ws/build.sh --base DIR
 # betaflight_lockstep: ~/betaflight-4.4.3-lockstep
 # betaflight: ~/betaflight-4.4.3                 # the real-time SITL

@@ -58,6 +58,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 sys.path.insert(0, os.path.join(REPO, "onboard"))
 
+import localcfg  # noqa: E402
 import preflight_day_one as pf  # noqa: E402
 
 DEFAULT_RUN = "runs/planned/ml_gsc_course_tilt00_lap60.yaml"     # day one's first autonomous run (Neel 2026-12-05)
@@ -305,7 +306,7 @@ def build_args(argv=None):
     ap.add_argument("--label", default=None, help="printed on the table (default: the machine and its power mode)")
     ap.add_argument("--trt-root", default=None, help="a pip-layout TensorRT (a laptop's /opt/trt103) for an engine build; a Jetson needs none")
     ap.add_argument("--probe-green-sms", type=int, default=0, metavar="N", help="a LAPTOP imitating the Orin NX's 8 SMs only; 0 on the Orin")
-    ap.add_argument("--ros-setup", default="/opt/ros/humble/setup.bash")
+    ap.add_argument("--ros-setup", default=localcfg.ros_setup())
     ap.add_argument("--ws-setup", default=None, help="the built workspace's install/setup.bash (default ros2_ws/install/setup.bash here)")
     a = ap.parse_args(argv)
     a.run_typed, a.run = a.run is not None, a.run or DEFAULT_RUN

@@ -61,6 +61,8 @@ import time
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "onboard"))
 sys.path.insert(0, os.path.join(REPO, "onboard", "msp"))
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import localcfg  # noqa: E402
 
 PASS, FAIL, WARN, SKIP = "PASS", "FAIL", "WARN", "SKIP"
 FLIGHT_POWER_MODE = "25W"        # the decided flight mode (Orin NX 25 W; Neel 2026-11-22/23: no MAXN); nvpmodel names it 25W or MODE_25W
@@ -1158,7 +1160,7 @@ def main(argv=None):
     ap.add_argument("--port", default="/dev/ttyTHS1")
     ap.add_argument("--baud", type=int, default=460800)
     ap.add_argument("--trt-root", default=None, help="a pip-layout TensorRT directory (a laptop's /opt/trt103); a Jetson needs none")
-    ap.add_argument("--ros-setup", default="/opt/ros/humble/setup.bash")
+    ap.add_argument("--ros-setup", default=localcfg.ros_setup())
     ap.add_argument("--ws-setup", default=None, help="the built workspace's install/setup.bash (default ros2_ws/install/setup.bash here)")
     ap.add_argument("--detector-mode", default=None, choices=sorted(MODE_NODES),
                     help="the detector mode the replay runs (default: --run's run file's launch: detector_mode, else ml_gsc, the drone's default, "

@@ -44,7 +44,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(REPO, "onboard"))
+sys.path.insert(0, os.path.join(REPO, "tools"))
 
+import localcfg  # noqa: E402
 from topic_log import iter_records  # noqa: E402
 
 MODES = ("ml_gsc", "v3_gsc", "v3", "ml", "v1pv2_gsc")      # ml and v1pv2_gsc since 2026-12-06
@@ -290,7 +292,7 @@ def main(argv=None):
     ap.add_argument("--detector-mode", choices=MODES, default="ml_gsc", help="the gate nodes (ml_gsc, the flight's, needs its models and "
                     "engines: docs/runbooks/get-the-models.md; v3 needs none)")
     ap.add_argument("--ros-domain", type=int, default=None, help="the replay's ROS domain, apart from any other graph on this machine")
-    ap.add_argument("--ros-setup", default="/opt/ros/humble/setup.bash")
+    ap.add_argument("--ros-setup", default=localcfg.ros_setup())
     ap.add_argument("--ws-setup", default=None, help="the built workspace's install/setup.bash (default ros2_ws/install/setup.bash here)")
     ap.add_argument("--timeout-s", type=float, default=3600.0, help="the replay's wall-clock limit")
     ap.add_argument("--track-only", action="store_true", help="no replay: the track from OUT/replay's newest run")

@@ -8,16 +8,20 @@ compile), in a scratch build directory, with ROS's own setup script sourced for 
 import os
 import shutil
 import subprocess
+import sys
 
 import pytest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 CORE = os.path.join(REPO, "ros2_ws", "src", "aigp_core")
-ROS = "/opt/ros/humble/setup.bash"
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import localcfg  # noqa: E402
+
+ROS = localcfg.ros_setup()
 
 pytestmark = pytest.mark.skipif(not (os.path.exists(ROS) and shutil.which("cmake") and shutil.which("bash")),
-                                reason=f"needs ROS 2 Humble ({ROS}) and cmake: the configure step of the ROS workspace")
+                                reason=f"needs ROS 2 ({ROS}) and cmake: the configure step of the ROS workspace")
 
 
 def configure(build, *defs):

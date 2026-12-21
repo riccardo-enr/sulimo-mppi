@@ -72,6 +72,13 @@ def flightlogs(arg=None, required=True):
     return os.path.expanduser(d)
 
 
+def ros_setup(root="/opt/ros"):
+    """The installed ROS 2's setup script: Humble (22.04, the Jetson), else Jazzy (24.04), the order of ros2_ws/build.sh.
+    Neither installed: Humble's path, which the caller's own check then reports as missing."""
+    paths = [f"{root}/{d}/setup.bash" for d in ("humble", "jazzy")]
+    return next((p for p in paths if os.path.isfile(p)), paths[0])
+
+
 def home():
     """This user's home directory, from the operating system's account record, never from an environment variable
     (HOME / USERPROFILE). POSIX: the password database (pwd); Windows: the profile folder (SHGetFolderPathW)."""
