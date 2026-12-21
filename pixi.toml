@@ -40,7 +40,8 @@ cmd = "env -i HOME=\"$HOME\" PATH=/usr/local/bin:/usr/bin:/bin PYTHONNOUSERSITE=
 
 [tasks.ci]
 description = "The CI workflow on this machine, in Docker (needs `act`): pixi run ci [-j JOB] [--matrix distro:jazzy]"
-cmd = "act pull_request --rm -P ubuntu-22.04=catthehacker/ubuntu:act-22.04"
+# RUNNER_TOOL_CACHE: a private folder in each container. act shares one between them, and parallel setup-python steps corrupt it
+cmd = "act pull_request --rm --env RUNNER_TOOL_CACHE=/tmp/toolcache -P ubuntu-22.04=catthehacker/ubuntu:act-22.04"
 
 [tasks.sim-setup]
 description = "Once per machine: build Betaflight's simulator, its configurations, the native modules and the ROS workspace"
