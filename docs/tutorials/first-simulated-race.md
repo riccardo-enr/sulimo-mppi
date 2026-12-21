@@ -17,9 +17,9 @@ Both **CPU-only** (no NVIDIA GPU, CUDA, or TensorRT needed) and **GPU TensorRT**
 
 ## Prerequisites
 
-- **Ubuntu 22.04** (native Linux or WSL2 on Windows)
+- **Ubuntu 22.04 or 24.04** (native Linux or WSL2 on Windows)
 - Python 3.10+ environment activated ([Setup](../getting-started/setup.md))
-- ROS 2 Humble + Gazebo Harmonic dependencies installed:
+- ROS 2 (Humble on 22.04, Jazzy on 24.04) + Gazebo Harmonic dependencies installed:
 
 ```bash
 sudo bash ros2_ws/install_deps.sh

@@ -4,7 +4,7 @@ description: Install Sulimo on Ubuntu 22.04 (native or WSL2): Python environment
 
 # Setup
 
-How to set up a development machine (**Ubuntu 22.04** native or **WSL2**) for unit testing, Gate SLAM, Gazebo Harmonic + Betaflight 4.4.3 Lockstep SITL simulation, and physical Jetson deployment.
+How to set up a development machine (**Ubuntu 22.04** or **24.04**, native or **WSL2**) for unit testing, Gate SLAM, Gazebo Harmonic + Betaflight 4.4.3 Lockstep SITL simulation, and physical Jetson deployment.
 
 ---
 
@@ -43,7 +43,7 @@ python3 tools/check_fast.py
 
 The core estimator, control laws, classical/V2 detectors, MSP driver, logger, and sequencer live in `native/` (Eigen 3.4.0 and pybind11 2.13.6 are vendored under `native/third_party/`).
 
-Install build prerequisites on Ubuntu 22.04:
+Install build prerequisites:
 
 ```bash
 sudo apt-get update
@@ -67,7 +67,7 @@ bash native/build.sh --cuda auto all
 
 ## 3. ROS 2 Humble & Gazebo Harmonic (Simulation)
 
-Install ROS 2 Humble, `colcon`, and Gazebo Harmonic packages on Ubuntu 22.04 (native or WSL2):
+Install ROS 2, `colcon`, and the Gazebo Harmonic packages (native or WSL2). The script installs Humble on Ubuntu 22.04 and Jazzy on 24.04; the Jetson (JetPack 6) stays on Humble:
 
 ```bash
 # 1. Install Gazebo Harmonic from packages.osrfoundation.org, then ROS 2 + workspace deps

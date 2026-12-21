@@ -36,10 +36,10 @@ simulation and on a recorded flight; it has not flown a drone (there is no board
 
 ## Build and run
 
-ROS 2 Humble on Ubuntu 22.04 (WSL2 on the laptop), from apt:
+ROS 2 Humble on Ubuntu 22.04 or Jazzy on 24.04 (native or WSL2), from apt:
 
 ```bash
-sudo ros2_ws/install_deps.sh                 # once: ROS 2 Humble, colcon, Gazebo Harmonic, ros_gz, rosbag2
+sudo ros2_ws/install_deps.sh                 # once: ROS 2, colcon, Gazebo Harmonic, ros_gz, rosbag2
 ros2_ws/build.sh --base ~/aigp_ros2          # colcon; --base: build/, install/, log/ off the Windows disk
 source ~/aigp_ros2/install/setup.bash
 ```
