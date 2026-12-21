@@ -38,6 +38,10 @@ env -i HOME="$HOME" PATH=/usr/local/bin:/usr/bin:/bin PYTHONNOUSERSITE=1 \
 description = "The unit test suite (needs `models` and `build-native`)"
 cmd = "env -i HOME=\"$HOME\" PATH=/usr/local/bin:/usr/bin:/bin PYTHONNOUSERSITE=1 python3 tools/scenario.py scenarios/unit_tests.yaml"
 
+[tasks.ci]
+description = "The CI workflow on this machine, in Docker (needs `act`): pixi run ci [-j JOB] [--matrix distro:jazzy]"
+cmd = "act pull_request --rm -P ubuntu-22.04=catthehacker/ubuntu:act-22.04"
+
 [tasks.sim-setup]
 description = "Once per machine: build Betaflight's simulator, its configurations, the native modules and the ROS workspace"
 cmd = "env -i HOME=\"$HOME\" PATH=/usr/local/bin:/usr/bin:/bin PYTHONNOUSERSITE=1 python3 tools/scenario.py scenarios/setup_sim.yaml"
